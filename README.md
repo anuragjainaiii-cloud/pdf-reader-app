@@ -1,4 +1,4 @@
-# PDF Voice 3.0 — GridPulse Edition
+# PDF Voice 3.0.1 — GridPulse Edition (Vercel deployment fix)
 
 A redesigned, responsive PDF-to-speech web app, retaining the Cinematic Red design tokens. The supplied GridPulse component reacts to pointer movement and gently lights random cells in the hero. A **Grid effects** switch disables the animated grid; operating system reduced-motion preferences also suppress animation. The animated spectrum stays separate from the document and playback controls.
 
@@ -27,15 +27,18 @@ npm run build
 npm start
 ```
 
-## Deploy on Vercel
+## Deploy on Vercel (updated)
+The reported V3.0 Vercel deployment failed while prerendering the listening studio. The error log alone does not identify the precise undefined React element. V3.0.1 loads the interactive studio only in the browser, prerenders a simple HTML loading shell, and makes Next.js generate a self-contained static export under `out/`. As the product has no server endpoints, this preserves all existing features.
 
-1. Upload the extracted project files to a GitHub repository.
-2. In Vercel, import the repository.
-3. Select **Next.js**, with the root directory containing package.json.
-4. Use the project build command `npm run build`; keep the output directory automatic.
-5. Select Node.js 22.x or newer if prompted, and deploy. No environment variables required.
+1. Extract this ZIP and upload its **contents** to the root of your existing GitHub repository (replace matching files). The root must contain `package.json`, `next.config.ts`, `vercel.json`, and the `app/`, `components/` and `lib/` folders.
+2. In Vercel, use Project Settings > Build and Deployment (or the New Project screen).
+3. Set Framework Preset to **Other**, Root Directory to `./`, Install Command to `npm ci`, Build Command to `npm run build`, and Output Directory to `out`. The included `vercel.json` sets these overrides automatically.
+4. Select Node.js 22.x or 24.x. No environment variables required.
+5. Commit and redeploy the new commit, without reusing the failed deployment's build cache when available.
 
-This replaces the old static HTML project; use the Next.js preset, not "Other."
+"Other" is the static hosting preset; the code itself is still Next.js/React/TypeScript.
+
+If you received the separate prebuilt static package, it can be hosted without any Next.js installation or build on Vercel. Use a separate GitHub repository or a clean branch for that package; do not mix its files with the source package. It is a generated snapshot, not the editable source.
 
 ## Folder structure
 
@@ -81,4 +84,4 @@ npm run typecheck
 npm run build
 ```
 
-Optional browser smoke test: start the production server on port 3100, install Playwright Chromium (`npx playwright install chromium`), and run `node tests/browser-smoke.mjs`. Use CHROMIUM_PATH if using a system executable. The smoke test simulates speech callbacks; it does not verify audible narration or OS voices. Fixture PDF is original synthetic content.
+Optional browser smoke test: start the production server on port 3100 with `npm start -- --port 3100`, install Playwright Chromium (`npx playwright install chromium`), and run `node tests/browser-smoke.mjs`. Use CHROMIUM_PATH if using a system executable. The smoke test simulates speech callbacks; it does not verify audible narration or OS voices. Fixture PDF is original synthetic content.

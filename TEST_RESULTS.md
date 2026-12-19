@@ -1,10 +1,9 @@
-# Release verification
+# PDF Voice V3.0.1 deployment verification
 
-- npm dependency installation succeeded using the included package-lock.json.
-- Production Next.js webpack build passed, including TypeScript checks and route prerendering.
-- Standalone TypeScript check passed.
-- Five unit tests passed: unsupported extensions/MIME, renamed file, valid PDF header, oversize file and bounded text segmentation/pagination.
-- Chromium browser smoke test passed: GridPulse toggle, invalid upload, actual extraction of a generated two-page PDF, default American male selection using a simulated voice list, play/pause/resume/complete/stop with simulated speech callbacks, and page navigation. No page errors observed.
-- Desktop (1440px), tablet (768px) and phone (360px) layouts checked; no horizontal overflow at tested widths. Desktop and mobile screenshots visually reviewed.
+- The user-reported V3.0 Vercel build compiled and passed TypeScript checks before failing while prerendering /. The short production stack did not identify the React element.
+- Local production build of V3.0.1 with CI=1 and VERCEL=1 passed, producing the static out/index.html and all bundled assets. The app page renders a simple fallback on the server and loads the browser-only listening studio after hydration.
+- TypeScript and all five document validation and segmentation unit tests passed.
+- Served the generated static export with the bundled local preview script, without a Next.js server. Chromium smoke test passed: animated grid toggle, invalid file guardrail, actual two-page PDF extraction, simulated play/pause/resume/complete/stop, page navigation, and responsive widths of 360, 768 and 1440 pixels. No page errors.
+- Browser speech was simulated during testing; real OS voices and physical-device audio remain untested.
 
-The browser smoke test uses a fake text-to-speech engine to verify application control flow. Audible narration, actual installed speech voices, complete assistive-technology accessibility, physical iOS devices and Vercel deployment have not been tested.
+Vercel's actual deployment environment and the remote GitHub repository were not available for direct verification. V3.0.1 is a locally verified mitigation, not a guarantee about the remote deployment. The prebuilt static package provides an alternative that requires neither dependency installation nor a Next.js build on Vercel.
